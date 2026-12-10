@@ -5,7 +5,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
-import { createClient } from "@/lib/supabase/client";
+import {
+  createClient,
+  resolveBrowserSupabase,
+  type PublicSupabaseConfig,
+} from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -33,7 +37,28 @@ export default function LoginPage() {
   const [loading, setLoading] = React.useState(false);
   const [googleLoading, setGoogleLoading] = React.useState(false);
 
-  const supabase = createClient();
+  const [supabase, setSupabase] = React.useState<ReturnType<typeof createClient>>(() =>
+    createClient()
+  );
+  const [runtimeCfg, setRuntimeCfg] = React.useState<PublicSupabaseConfig | null>(null);
+  const [checkingConfig, setCheckingConfig] = React.useState(!supabase);
+
+  React.useEffect(() => {
+    if (supabase) {
+      setCheckingConfig(false);
+      return;
+    }
+    let cancelled = false;
+    resolveBrowserSupabase().then((res) => {
+      if (cancelled) return;
+      if (res.client) setSupabase(res.client);
+      if (res.config) setRuntimeCfg(res.config);
+      setCheckingConfig(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [supabase]);
 
   const handleParams = React.useCallback((next: string, err: string | null) => {
     setNextPath(next);
@@ -42,15 +67,24 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase) {
+    let client = supabase;
+    if (!client) {
+      const resolved = await resolveBrowserSupabase();
+      client = resolved.client;
+      if (client) {
+        setSupabase(client);
+        setRuntimeCfg(resolved.config);
+      }
+    }
+    if (!client) {
       toast.error(
-        "Supabase is not configured. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local."
+        "Supabase credentials are missing. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in your hosting Environment Variables and redeploy."
       );
       return;
     }
     setLoading(true);
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
       toast.success("Signed in successfully.");
       router.push(nextPath);
@@ -63,14 +97,26 @@ export default function LoginPage() {
   };
 
   const handleGoogleLogin = async () => {
-    if (!supabase) {
-      toast.error("Supabase is not configured yet.");
+    let client = supabase;
+    let cfg = runtimeCfg;
+    if (!client) {
+      const resolved = await resolveBrowserSupabase();
+      client = resolved.client;
+      cfg = resolved.config;
+      if (client) {
+        setSupabase(client);
+        setRuntimeCfg(cfg);
+      }
+    }
+    if (!client) {
+      toast.error("Supabase is not configured yet in your deployment environment variables.");
       return;
     }
     setGoogleLoading(true);
     try {
-      const supaUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+      const supaUrl = cfg?.supabaseUrl || process.env.NEXT_PUBLIC_SUPABASE_URL;
       const supaKey =
+        cfg?.supabaseKey ||
         process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
         process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
       if (supaUrl && supaKey) {
@@ -88,7 +134,7 @@ export default function LoginPage() {
       }
 
       const origin = window.location.origin;
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { error } = await client.auth.signInWithOAuth({
         provider: "google",
         options: {
           redirectTo: `${origin}/auth/callback?next=${encodeURIComponent(nextPath)}`,
@@ -121,13 +167,15 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {!supabase && (
+          {!checkingConfig && !supabase && (
             <div className="flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-700 dark:text-amber-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
-                Supabase credentials are not configured in <code>.env.local</code>. Configure{" "}
+                Supabase credentials are missing. Add{" "}
                 <code>NEXT_PUBLIC_SUPABASE_URL</code> and{" "}
-                <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> to enable authentication.
+                <code>NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</code> (or{" "}
+                <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>) to your hosting Environment Variables (e.g.
+                Vercel) or <code>.env.local</code>, then redeploy.
               </span>
             </div>
           )}

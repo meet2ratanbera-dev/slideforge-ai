@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
-import { createClient } from "@/lib/supabase/client";
+import { resolveBrowserSupabase } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,7 +17,7 @@ export default function ForgotPasswordPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const supabase = createClient();
+    const { client: supabase } = await resolveBrowserSupabase();
     if (!supabase) {
       toast.error("Supabase is not configured.");
       return;
