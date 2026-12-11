@@ -7,6 +7,7 @@ import type {
   ResearchSource,
   SlideContent,
 } from "@/types/presentation";
+import { BRAND } from "@/config/brand";
 import { getTemplateById, resolveSlideColors } from "@/lib/slides/templates";
 import { SlideChart } from "./slide-chart";
 import { DiagramRenderer } from "./diagram-renderer";
@@ -177,7 +178,7 @@ export function SlideCanvas({
             })}
           </>
         ) : (
-          <span>SlideForge AI</span>
+          <span>{BRAND.name}</span>
         )}
       </div>
       <span className="font-mono text-[11px] tabular-nums">
@@ -276,7 +277,7 @@ export function SlideCanvas({
               className="flex items-center justify-between border-t pt-4 text-xs"
               style={{ borderColor: colors.border, color: colors.textSecondary }}
             >
-              <span>SlideForge AI · Research Deeply. Design Brilliantly.</span>
+              <span>{BRAND.exportSignature}</span>
               <span>{totalSlides} Slides</span>
             </div>
           </div>
@@ -1007,7 +1008,7 @@ export function SlideCanvas({
           color: colors.textPrimary,
           fontFamily: bodyFont,
         }}
-        className="flex flex-col"
+        className="absolute left-0 top-0 flex flex-col"
       >
         {slide.layoutType === "title" ||
         slide.layoutType === "minimal_title" ||

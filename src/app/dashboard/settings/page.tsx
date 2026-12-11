@@ -1,11 +1,18 @@
 "use client";
 
 import * as React from "react";
-import { Loader2, Save } from "lucide-react";
+import { CreditCard, Loader2, Save } from "lucide-react";
 import { toast } from "sonner";
+import { BRAND } from "@/config/brand";
+import {
+  PRICING_TIERS,
+  formatInr,
+  getPaymentGatewayStatus,
+} from "@/config/pricing";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function SettingsPage() {
@@ -15,6 +22,8 @@ export default function SettingsPage() {
   const [loading, setLoading] = React.useState(true);
   const [savingProfile, setSavingProfile] = React.useState(false);
   const [savingPassword, setSavingPassword] = React.useState(false);
+
+  const gateway = getPaymentGatewayStatus();
 
   React.useEffect(() => {
     const loadProfile = async () => {
@@ -93,16 +102,20 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Account Settings</h1>
-        <p className="mt-1 text-sm text-muted">Manage your profile and security credentials.</p>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">
+          Account &amp; Plan Settings
+        </h1>
+        <p className="mt-1 text-sm text-muted">
+          Manage your profile, security credentials, and INR plan summary.
+        </p>
       </div>
 
       <Card>
         <CardHeader>
           <CardTitle>Profile Information</CardTitle>
-          <CardDescription>Update how your name appears in SlideForge AI.</CardDescription>
+          <CardDescription>Update how your name appears in {BRAND.name}.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSaveProfile} className="space-y-4">
@@ -123,6 +136,55 @@ export default function SettingsPage() {
               <span>Save Profile</span>
             </Button>
           </form>
+        </CardContent>
+      </Card>
+
+      <Card id="billing">
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <CreditCard className="h-4 w-4 text-primary" />
+                <span>Plan &amp; INR Billing</span>
+              </CardTitle>
+              <CardDescription className="mt-1">{gateway.providerLabel}</CardDescription>
+            </div>
+            <Badge variant="teal">Preview Access Active</Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid gap-3 sm:grid-cols-2">
+            {PRICING_TIERS.map((tier) => (
+              <div
+                key={tier.id}
+                className="flex items-center justify-between rounded-lg border border-border bg-surface-muted/40 p-3.5"
+              >
+                <div>
+                  <p className="font-display text-sm font-semibold text-foreground">
+                    {tier.name}
+                  </p>
+                  <p className="font-mono text-[11px] text-muted">
+                    {tier.monthlyDeckLimit} presentations / mo
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="font-display text-base font-bold text-foreground">
+                    {formatInr(tier.monthlyPriceInr)}
+                    <span className="text-xs font-normal text-muted">/mo</span>
+                  </p>
+                  {tier.annualPriceInr > 0 && (
+                    <p className="font-mono text-[10px] text-secondary">
+                      {formatInr(tier.annualPriceInr)}/yr
+                    </p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="rounded-lg border border-border bg-background p-3 text-xs leading-relaxed text-muted">
+            {gateway.note}
+          </p>
         </CardContent>
       </Card>
 

@@ -11,11 +11,12 @@ export const SelectValue = SelectPrimitive.Value;
 export const SelectTrigger = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
+>(({ className, children, suppressHydrationWarning = true, ...props }, ref) => (
   <SelectPrimitive.Trigger
     ref={ref}
+    suppressHydrationWarning={suppressHydrationWarning}
     className={cn(
-      "flex h-9 w-full items-center justify-between rounded-lg border border-border bg-surface px-3 py-1.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer",
+      "flex h-9 w-full items-center justify-between rounded-xl border border-border bg-surface/80 px-3 py-1.5 text-sm text-foreground backdrop-blur-sm transition-colors focus:border-primary/50 focus:outline-none focus:ring-2 focus:ring-primary/35 cursor-pointer",
       className
     )}
     {...props}
@@ -37,7 +38,7 @@ export const SelectContent = React.forwardRef<
       ref={ref}
       position={position}
       className={cn(
-        "z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-lg border border-border bg-surface p-1 text-foreground shadow-lg",
+        "glass-surface-elevated z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-xl p-1 text-foreground",
         className
       )}
       {...props}

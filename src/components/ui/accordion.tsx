@@ -22,10 +22,11 @@ AccordionItem.displayName = "AccordionItem";
 export const AccordionTrigger = React.forwardRef<
   React.ElementRef<typeof AccordionPrimitive.Trigger>,
   React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
->(({ className, children, ...props }, ref) => (
+>(({ className, children, suppressHydrationWarning = true, ...props }, ref) => (
   <AccordionPrimitive.Header className="flex">
     <AccordionPrimitive.Trigger
       ref={ref}
+      suppressHydrationWarning={suppressHydrationWarning}
       className={cn(
         "flex flex-1 items-center justify-between py-4 text-left text-sm font-medium text-foreground transition-all hover:text-primary [&[data-state=open]>svg]:rotate-180 cursor-pointer",
         className

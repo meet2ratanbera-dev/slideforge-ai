@@ -161,7 +161,7 @@ async function persistGeneratedPresentation(params: {
 
     const { error: srcError } = await supabase.from("research_sources").insert(sourceRows);
     if (srcError) {
-      console.warn("[SlideForge] Non-fatal research_sources insert warning:", srcError.message);
+      console.warn("[Slyvora] Non-fatal research_sources insert warning:", srcError.message);
     }
   }
 

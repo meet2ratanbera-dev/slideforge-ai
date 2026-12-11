@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { AmbientBackdrop } from "@/components/ui/glass";
 import { Navbar } from "@/components/landing/navbar";
+import { Footer } from "@/components/landing/footer";
 import { SLIDE_TEMPLATES } from "@/lib/slides/templates";
 import { SlideCanvas } from "@/components/slides/slide-canvas";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
 
 export default async function TemplatesGalleryPage() {
   let isAuthenticated = false;
@@ -20,18 +21,23 @@ export default async function TemplatesGalleryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground">
+      <AmbientBackdrop />
       <Navbar isAuthenticated={isAuthenticated} />
-      <main className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
+      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-8">
           <div className="max-w-2xl">
-            <Badge variant="default">10 Curated Templates</Badge>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight">Presentation Design Gallery</h1>
-            <p className="mt-2 text-base text-muted">
-              Choose any visual system below to launch the creation wizard with its palette and typography preloaded.
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
+              10 Curated Design Systems
+            </span>
+            <h1 className="mt-2.5 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+              Presentation Template Gallery
+            </h1>
+            <p className="mt-2.5 text-base text-muted">
+              Select any curated visual system below to launch Slyvora&apos;s creation wizard with its typography, spacing rules, and color tokens preloaded.
             </p>
           </div>
-          <Button asChild>
+          <Button asChild size="lg">
             <Link href={isAuthenticated ? "/create" : "/auth/signup"}>
               Create Custom Deck <ArrowRight className="h-4 w-4" />
             </Link>
@@ -42,7 +48,7 @@ export default async function TemplatesGalleryPage() {
           {SLIDE_TEMPLATES.map((tpl) => (
             <div
               key={tpl.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-soft"
+              className="glass-surface group flex flex-col overflow-hidden rounded-[20px] transition-all hover:-translate-y-0.5 hover:border-primary/50"
             >
               <div className="border-b border-border">
                 <SlideCanvas
@@ -63,27 +69,44 @@ export default async function TemplatesGalleryPage() {
               </div>
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-base font-semibold text-foreground">{tpl.name}</h2>
-                  <Badge variant="neutral">{tpl.category}</Badge>
+                  <h2 className="font-display text-base font-semibold text-foreground">
+                    {tpl.name}
+                  </h2>
+                  <span className="rounded border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-muted">
+                    {tpl.category}
+                  </span>
                 </div>
-                <p className="mt-2 flex-1 text-sm text-muted">{tpl.description}</p>
-                <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
+                  {tpl.description}
+                </p>
+                <div className="mt-4 flex items-center justify-between border-t border-border pt-3.5">
                   <div className="flex items-center gap-1.5">
-                    {[tpl.colors.background, tpl.colors.surface, tpl.colors.primary, tpl.colors.secondary].map(
-                      (c, i) => (
-                        <span
-                          key={i}
-                          title={c}
-                          className="h-4 w-4 rounded-full border border-border"
-                          style={{ backgroundColor: c }}
-                        />
-                      )
-                    )}
-                    <span className="ml-2 text-xs text-muted">{tpl.typography.fontLabel}</span>
+                    {[
+                      tpl.colors.background,
+                      tpl.colors.surface,
+                      tpl.colors.primary,
+                      tpl.colors.secondary,
+                    ].map((c, i) => (
+                      <span
+                        key={i}
+                        title={c}
+                        className="h-3.5 w-3.5 rounded-full border border-border"
+                        style={{ backgroundColor: c }}
+                      />
+                    ))}
+                    <span className="ml-2 font-mono text-[11px] text-muted">
+                      {tpl.typography.fontLabel}
+                    </span>
                   </div>
                   <Button size="sm" variant="outline" asChild>
-                    <Link href={isAuthenticated ? `/create?template=${tpl.id}` : `/auth/signup`}>
-                      Use
+                    <Link
+                      href={
+                        isAuthenticated
+                          ? `/create?template=${tpl.id}`
+                          : `/auth/signup?next=${encodeURIComponent(`/create?template=${tpl.id}`)}`
+                      }
+                    >
+                      Use style
                     </Link>
                   </Button>
                 </div>
@@ -92,6 +115,7 @@ export default async function TemplatesGalleryPage() {
           ))}
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

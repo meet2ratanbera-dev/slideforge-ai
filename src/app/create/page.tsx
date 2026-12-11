@@ -35,6 +35,8 @@ import { SLIDE_TEMPLATES, getTemplateById } from "@/lib/slides/templates";
 import { SlideCanvas } from "@/components/slides/slide-canvas";
 import { ResearchProgressPanel } from "@/components/wizard/research-progress";
 import { authorityTierLabel } from "@/lib/research/citations";
+import { BRAND } from "@/config/brand";
+import { AmbientBackdrop } from "@/components/ui/glass";
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -138,14 +140,17 @@ function CreateWizardInner() {
   // Load doc uploaded on Landing Hero if present
   React.useEffect(() => {
     try {
-      const raw = sessionStorage.getItem("slideforge_uploaded_doc");
+      const raw =
+        sessionStorage.getItem(BRAND.storage.sessionUploadKey) ||
+        sessionStorage.getItem(BRAND.storage.legacySessionUploadKey);
       if (raw) {
         const parsed = JSON.parse(raw) as { fileName?: string; text?: string };
         if (parsed.fileName && parsed.text) {
           setUploadedDocName(parsed.fileName);
           setUploadedDocText(parsed.text);
         }
-        sessionStorage.removeItem("slideforge_uploaded_doc");
+        sessionStorage.removeItem(BRAND.storage.sessionUploadKey);
+        sessionStorage.removeItem(BRAND.storage.legacySessionUploadKey);
       }
     } catch {
       // Ignore storage read failure
@@ -394,13 +399,16 @@ function CreateWizardInner() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="relative min-h-screen bg-background text-foreground font-ui">
+      <AmbientBackdrop intensity="subtle" />
       {/* Top Wizard Header */}
-      <header className="sticky top-0 z-30 border-b border-border bg-surface/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-4">
+      <header className="sticky top-0 z-30 px-3 pt-3 sm:px-6">
+        <div className="glass-surface-elevated mx-auto flex h-14 max-w-6xl items-center justify-between rounded-2xl px-4 sm:px-5">
+          <div className="flex items-center gap-3.5">
             <BrandLogo href="/dashboard" />
-            <span className="hidden text-xs text-muted sm:inline">/ New Presentation Wizard</span>
+            <span className="hidden rounded border border-border bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-muted sm:inline">
+              Creation Wizard
+            </span>
           </div>
           <div className="flex items-center gap-2.5">
             <ThemeToggle />
@@ -413,7 +421,7 @@ function CreateWizardInner() {
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
         {/* Stepper Bar */}
-        <nav aria-label="Wizard steps" className="mb-8 overflow-x-auto pb-2">
+        <nav aria-label="Wizard steps" className="glass-surface-subtle mb-8 overflow-x-auto rounded-2xl p-2.5">
           <ol className="flex min-w-[680px] items-center justify-between gap-2">
             {STEPS.map((s) => {
               const completed = step > s.num;
@@ -458,9 +466,9 @@ function CreateWizardInner() {
 
         {/* STEP 1: ENTER TOPIC */}
         {step === 1 && (
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft space-y-5">
+          <div className="glass-surface rounded-[22px] p-6 space-y-5">
             <div>
-              <h1 className="text-xl font-bold text-foreground">Step 1: Enter Your Topic</h1>
+              <h1 className="font-display text-xl font-bold text-foreground">Step 1: Enter Your Topic</h1>
               <p className="mt-1 text-sm text-muted">
                 Provide your topic, optional context, reference URL, or upload a source PDF/DOCX.
               </p>
@@ -569,8 +577,8 @@ function CreateWizardInner() {
 
         {/* STEP 2: SELECT PRESENTATION TYPE */}
         {step === 2 && (
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft">
-            <h1 className="text-xl font-bold text-foreground">Step 2: Select Presentation Type</h1>
+          <div className="glass-surface rounded-[22px] p-6">
+            <h1 className="font-display text-xl font-bold text-foreground">Step 2: Select Presentation Type</h1>
             <p className="mt-1 text-sm text-muted">
               Tailors narrative structure, visual pacing, and source selection criteria.
             </p>
@@ -581,10 +589,10 @@ function CreateWizardInner() {
                   type="button"
                   onClick={() => setPresentationType(pt.id)}
                   className={cn(
-                    "flex flex-col rounded-xl border p-4 text-left transition-all cursor-pointer",
+                    "flex flex-col rounded-2xl border p-4 text-left transition-all cursor-pointer",
                     presentationType === pt.id
-                      ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-                      : "border-border bg-surface hover:border-primary/40"
+                      ? "glass-surface-elevated glass-selected"
+                      : "glass-surface-subtle hover:border-primary/40"
                   )}
                 >
                   <span className="text-sm font-semibold text-foreground">{pt.id}</span>
@@ -597,9 +605,9 @@ function CreateWizardInner() {
 
         {/* STEP 3: SELECT SLIDE COUNT */}
         {step === 3 && (
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft space-y-6">
+          <div className="glass-surface rounded-[22px] p-6 space-y-6">
             <div>
-              <h1 className="text-xl font-bold text-foreground">Step 3: Select Slide Count</h1>
+              <h1 className="font-display text-xl font-bold text-foreground">Step 3: Select Slide Count</h1>
               <p className="mt-1 text-sm text-muted">
                 The outline and generation engine will strictly enforce your chosen slide count.
               </p>
@@ -615,10 +623,10 @@ function CreateWizardInner() {
                     setSlideCount(cnt);
                   }}
                   className={cn(
-                    "rounded-xl border p-4 text-center transition-all cursor-pointer",
+                    "rounded-2xl border p-4 text-center transition-all cursor-pointer",
                     !customCountMode && slideCount === cnt
-                      ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-                      : "border-border bg-surface hover:border-primary/40"
+                      ? "glass-surface-elevated glass-selected"
+                      : "glass-surface-subtle hover:border-primary/40"
                   )}
                 >
                   <div className="text-2xl font-bold text-foreground">{cnt}</div>
@@ -629,10 +637,10 @@ function CreateWizardInner() {
                 type="button"
                 onClick={() => setCustomCountMode(true)}
                 className={cn(
-                  "rounded-xl border p-4 text-center transition-all cursor-pointer",
+                  "rounded-2xl border p-4 text-center transition-all cursor-pointer",
                   customCountMode
-                    ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-                    : "border-border bg-surface hover:border-primary/40"
+                    ? "glass-surface-elevated glass-selected"
+                    : "glass-surface-subtle hover:border-primary/40"
                 )}
               >
                 <div className="text-lg font-semibold text-foreground">Custom</div>
@@ -659,8 +667,8 @@ function CreateWizardInner() {
 
         {/* STEP 4: SELECT DESIGN */}
         {step === 4 && (
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft">
-            <h1 className="text-xl font-bold text-foreground">Step 4: Select Presentation Design</h1>
+          <div className="glass-surface rounded-[22px] p-6">
+            <h1 className="font-display text-xl font-bold text-foreground">Step 4: Select Presentation Design</h1>
             <p className="mt-1 text-sm text-muted">
               Choose one of 10 structured design systems. You can customize colors and fonts next.
             </p>
@@ -673,10 +681,10 @@ function CreateWizardInner() {
                     type="button"
                     onClick={() => selectTemplate(tpl.id)}
                     className={cn(
-                      "flex flex-col overflow-hidden rounded-xl border text-left transition-all cursor-pointer",
+                      "flex flex-col overflow-hidden rounded-2xl border text-left transition-all cursor-pointer",
                       selected
-                        ? "border-primary ring-2 ring-primary/30"
-                        : "border-border hover:border-primary/40"
+                        ? "glass-surface-elevated glass-selected"
+                        : "glass-surface-subtle hover:border-primary/40"
                     )}
                   >
                     <div className="w-full border-b border-border">
@@ -726,9 +734,9 @@ function CreateWizardInner() {
 
         {/* STEP 5: ADDITIONAL CUSTOMIZATION */}
         {step === 5 && (
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft space-y-6">
+          <div className="glass-surface rounded-[22px] p-6 space-y-6">
             <div>
-              <h1 className="text-xl font-bold text-foreground">Step 5: Additional Customization</h1>
+              <h1 className="font-display text-xl font-bold text-foreground">Step 5: Additional Customization</h1>
               <p className="mt-1 text-sm text-muted">
                 Fine-tune palette, typography, audience tone, data visualization, and citations.
               </p>
@@ -929,9 +937,9 @@ function CreateWizardInner() {
 
         {/* STEP 6: RESEARCH DEPTH */}
         {step === 6 && (
-          <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft space-y-6">
+          <div className="glass-surface rounded-[22px] p-6 space-y-6">
             <div>
-              <h1 className="text-xl font-bold text-foreground">Step 6: Choose Research Depth</h1>
+              <h1 className="font-display text-xl font-bold text-foreground">Step 6: Choose Research Depth</h1>
               <p className="mt-1 text-sm text-muted">
                 Determines how many web queries, page extractions, and cross-checks run before generating your outline.
               </p>
@@ -963,10 +971,10 @@ function CreateWizardInner() {
                   type="button"
                   onClick={() => setResearchDepth(opt.id)}
                   className={cn(
-                    "flex flex-col rounded-xl border p-5 text-left transition-all cursor-pointer",
+                    "flex flex-col rounded-2xl border p-5 text-left transition-all cursor-pointer",
                     researchDepth === opt.id
-                      ? "border-primary bg-primary/5 ring-1 ring-primary/30"
-                      : "border-border bg-surface hover:border-primary/40"
+                      ? "glass-surface-elevated glass-selected"
+                      : "glass-surface-subtle hover:border-primary/40"
                   )}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -1006,7 +1014,7 @@ function CreateWizardInner() {
             )}
 
             {topicAnalysis && outline && !isGeneratingDeck && (
-              <div className="rounded-2xl border border-border bg-surface p-5 shadow-soft">
+              <div className="glass-surface rounded-[20px] p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <Badge variant="default">Stage 1 · Topic Analysis</Badge>
@@ -1050,7 +1058,7 @@ function CreateWizardInner() {
 
             {outline && !isGeneratingDeck && (
               <div className="space-y-6">
-                <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft space-y-4">
+                <div className="glass-surface-elevated rounded-[22px] p-6 space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="flex-1 space-y-2">
                       <Badge variant="teal">Outline Ready · Edit Before Generating</Badge>
@@ -1116,7 +1124,7 @@ function CreateWizardInner() {
                     {outline.slides.map((s, idx) => (
                       <div
                         key={idx}
-                        className="rounded-xl border border-border bg-surface p-4 shadow-soft space-y-3"
+                        className="glass-surface rounded-[18px] p-4 space-y-3"
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="flex h-6 w-6 items-center justify-center rounded bg-primary/10 font-mono text-xs font-semibold text-primary">
@@ -1199,7 +1207,7 @@ function CreateWizardInner() {
                         {sources.map((src) => (
                           <div
                             key={src.sourceKey}
-                            className="rounded-xl border border-border bg-surface p-3.5 shadow-soft"
+                            className="glass-surface rounded-[16px] p-3.5"
                           >
                             <div className="flex items-center justify-between gap-2">
                               <Badge variant="default">[{src.sourceKey}]</Badge>

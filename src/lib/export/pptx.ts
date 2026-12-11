@@ -1,3 +1,4 @@
+import { BRAND } from "@/config/brand";
 import PptxGenJS from "pptxgenjs";
 import type {
   DiagramSpec,
@@ -204,8 +205,8 @@ export async function generatePptxBuffer(params: {
 
   pptx.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in (16:9)
   pptx.title = title;
-  pptx.author = "SlideForge AI";
-  pptx.subject = "AI-Researched Presentation";
+  pptx.author = BRAND.name;
+  pptx.subject = BRAND.tagline;
 
   const headingFont =
     customization?.fontFamily && customization.fontFamily !== "Inter"
@@ -270,7 +271,7 @@ export async function generatePptxBuffer(params: {
         });
       }
 
-      s.addText(`SlideForge AI · Research-Backed Presentation`, {
+      s.addText(BRAND.exportSignature, {
         x: 0.85,
         y: 6.65,
         w: 7.5,

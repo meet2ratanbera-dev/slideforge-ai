@@ -1,3 +1,4 @@
+import { BRAND } from "@/config/brand";
 import JSZip from "jszip";
 import type { PresentationCustomization, SlideContent } from "@/types/presentation";
 import { resolveSlideColors } from "@/lib/slides/templates";
@@ -66,7 +67,7 @@ export async function renderSlideToPngBlob(params: {
 
     ctx.fillStyle = colors.textSecondary;
     ctx.font = "22px Inter, system-ui, sans-serif";
-    ctx.fillText("SlideForge AI · Research Smarter. Present Better.", 120, 990);
+    ctx.fillText(BRAND.exportSignature, 120, 990);
     ctx.fillStyle = colors.primary;
     ctx.fillRect(0, H - 18, W, 18);
   } else {
@@ -133,7 +134,7 @@ export async function renderSlideToPngBlob(params: {
     if (slide.sourceKeys.length > 0) {
       ctx.fillText(`Sources: ${slide.sourceKeys.map((k) => `[${k}]`).join(" ")}`, 96, H - 40);
     } else {
-      ctx.fillText("SlideForge AI", 96, H - 40);
+      ctx.fillText(BRAND.name, 96, H - 40);
     }
 
     const pageStr = `${slide.slideNumber} / ${totalSlides}`;

@@ -64,7 +64,7 @@ export default function PresentationLibraryPage() {
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">My Presentations</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">My Presentations</h1>
           <p className="mt-1 text-sm text-muted">
             Search, organize, edit, and export your presentation library.
           </p>
@@ -78,7 +78,7 @@ export default function PresentationLibraryPage() {
       </div>
 
       {/* Filters & Controls */}
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-border bg-surface p-3 shadow-soft">
+      <div className="glass-surface flex flex-wrap items-center gap-3 rounded-[18px] p-3">
         <div className="relative min-w-[220px] flex-1">
           <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted" />
           <Input
@@ -144,11 +144,11 @@ export default function PresentationLibraryPage() {
 
       {/* Results */}
       {loading ? (
-        <div className="flex h-52 items-center justify-center rounded-xl border border-border bg-surface">
+        <div className="glass-surface-subtle flex h-52 items-center justify-center rounded-[18px]">
           <Loader2 className="h-5 w-5 animate-spin text-primary" />
         </div>
       ) : presentations.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border bg-surface p-12 text-center">
+        <div className="glass-surface-subtle rounded-[18px] border-dashed p-12 text-center">
           <p className="text-sm font-medium text-foreground">No presentations match your filter.</p>
           <p className="mt-1 text-xs text-muted">
             Try clearing your search or create a new research-backed presentation.

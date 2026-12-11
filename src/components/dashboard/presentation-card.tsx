@@ -315,7 +315,7 @@ export function PresentationCard({
   if (viewMode === "list") {
     return (
       <>
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface p-3.5 shadow-soft transition-colors hover:border-primary/40">
+        <div className="glass-surface flex flex-wrap items-center justify-between gap-4 rounded-[18px] p-3.5 transition-all hover:border-primary/40">
           <Link href={`/editor/${item.id}`} className="flex min-w-0 flex-1 items-center gap-4">
             <div className="w-28 shrink-0 overflow-hidden rounded-lg border border-border">
               <SlideCanvas
@@ -347,7 +347,7 @@ export function PresentationCard({
 
   return (
     <>
-      <div className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-soft transition-all hover:border-primary/50">
+      <div className="glass-surface group flex flex-col overflow-hidden rounded-[20px] transition-all hover:-translate-y-0.5 hover:border-primary/50">
         <Link href={`/editor/${item.id}`} className="block border-b border-border">
           <SlideCanvas
             slide={firstSlide}

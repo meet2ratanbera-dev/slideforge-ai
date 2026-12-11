@@ -10,6 +10,8 @@ import {
   resolveBrowserSupabase,
   type PublicSupabaseConfig,
 } from "@/lib/supabase/client";
+import { BRAND } from "@/config/brand";
+import { AmbientBackdrop } from "@/components/ui/glass";
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -81,7 +83,7 @@ export default function SignupPage() {
       if (error) throw error;
 
       if (data.session) {
-        toast.success("Account created! Welcome to SlideForge AI.");
+        toast.success(`Account created! Welcome to ${BRAND.name}.`);
         router.push("/dashboard");
         router.refresh();
       } else {
@@ -149,13 +151,17 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
-      <div className="mb-6">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+      <AmbientBackdrop />
+      <div className="mb-6 text-center">
         <BrandLogo />
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+          {BRAND.tagline}
+        </p>
       </div>
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md font-ui">
         <CardHeader>
-          <CardTitle className="text-xl">Create your SlideForge account</CardTitle>
+          <CardTitle className="font-display text-xl">Create your {BRAND.name} account</CardTitle>
           <CardDescription>
             Start generating research-backed presentations in minutes.
           </CardDescription>

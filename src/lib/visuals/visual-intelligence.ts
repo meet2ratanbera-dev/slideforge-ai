@@ -182,7 +182,7 @@ export async function generateVisualDiagramForSlide(params: {
     }>(
       "diagram_planning",
       {
-        systemInstruction: `You are SlideForge AI's Visual Intelligence Engine (inspired by Napkin AI).
+        systemInstruction: `You are Slyvora's Visual Intelligence Engine (inspired by Napkin AI).
 Transform the slide's concepts into a crystal-clear, meaningful ${finalCategory} diagram.
 STRICT RULES:
 1. Keep 3 to 6 concise nodes (labels 2-5 words, optional sublabel <= 5 words).

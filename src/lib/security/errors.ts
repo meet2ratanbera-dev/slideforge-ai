@@ -1,3 +1,4 @@
+import { BRAND } from "@/config/brand";
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
@@ -43,7 +44,7 @@ export function toErrorResponse(error: unknown) {
   }
 
   const message = error instanceof Error ? error.message : "An unexpected error occurred.";
-  console.error("[SlideForge API Error]", error);
+  console.error(`[${BRAND.name} API Error]`, error);
 
   return NextResponse.json(
     {

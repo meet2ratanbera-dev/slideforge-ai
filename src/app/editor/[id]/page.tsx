@@ -44,7 +44,9 @@ import { SlideCanvas } from "@/components/slides/slide-canvas";
 import { SortableThumbnail } from "@/components/editor/sortable-thumbnail";
 import { RightInspector } from "@/components/editor/right-inspector";
 import { PresenterOverlay } from "@/components/editor/presenter-overlay";
+import { SlyvoraMark } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AmbientBackdrop } from "@/components/ui/glass";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -423,10 +425,18 @@ export default function PresentationEditorPage() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground">
-      {/* TOP EDITOR BAR */}
-      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-surface px-3 sm:px-5">
+    <div className="relative flex h-screen flex-col overflow-hidden bg-background text-foreground font-ui">
+      <AmbientBackdrop intensity="subtle" />
+      {/* TOP GLASS EDITOR BAR */}
+      <header className="glass-surface-elevated z-20 flex h-14 shrink-0 items-center justify-between gap-3 rounded-none border-x-0 border-t-0 px-3 sm:px-5">
         <div className="flex min-w-0 items-center gap-2.5">
+          <Link
+            href="/dashboard"
+            title="Slyvora Workspace"
+            className="hidden shrink-0 sm:inline-flex"
+          >
+            <SlyvoraMark size={28} />
+          </Link>
           <Button variant="ghost" size="icon" asChild className="h-8 w-8 shrink-0">
             <Link href="/dashboard/presentations" title="Back to Library">
               <ArrowLeft className="h-4 w-4" />
@@ -561,8 +571,8 @@ export default function PresentationEditorPage() {
 
       {/* 3-PANE WORKSPACE */}
       <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        {/* LEFT SIDEBAR: SLIDE THUMBNAILS */}
-        <aside className="flex w-full shrink-0 flex-col border-b border-border bg-surface/70 lg:w-56 lg:border-b-0 lg:border-r">
+        {/* LEFT GLASS SIDEBAR: SLIDE THUMBNAILS */}
+        <aside className="glass-surface flex w-full shrink-0 flex-col rounded-none border-x-0 border-t-0 lg:w-58 lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between border-b border-border px-3 py-2.5">
             <span className="text-xs font-semibold text-muted">
               Slides ({deck.slides.length})
@@ -606,11 +616,11 @@ export default function PresentationEditorPage() {
           </div>
         </aside>
 
-        {/* CENTER CANVAS */}
-        <main className="flex min-w-0 flex-1 flex-col items-center justify-center overflow-auto bg-surface-muted/50 p-4 sm:p-8">
+        {/* CENTER CANVAS (Unobstructed, Crisp, Solid) */}
+        <main className="flex min-w-0 flex-1 flex-col items-center justify-center overflow-auto bg-transparent p-4 sm:p-8">
           <div
             style={{ width: `${Math.min(1040, Math.round(900 * (zoom / 100)))}px` }}
-            className="max-w-full overflow-hidden rounded-2xl border border-border shadow-soft transition-[width] duration-150"
+            className="max-w-full overflow-hidden rounded-2xl border border-border bg-white shadow-[0_18px_48px_rgba(23,25,29,0.12)] transition-[width] duration-150"
           >
             <SlideCanvas
               slide={activeSlide}

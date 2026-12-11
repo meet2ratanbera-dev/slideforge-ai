@@ -325,7 +325,7 @@ export function RightInspector({
   }, [allSlides]);
 
   return (
-    <aside className="flex h-full w-full flex-col border-l border-border bg-surface lg:w-84 xl:w-92">
+    <aside className="glass-surface flex h-full w-full flex-col rounded-none border-y-0 border-r-0 lg:w-84 xl:w-92">
       <Tabs defaultValue="ai" className="flex h-full flex-col">
         <div className="border-b border-border px-3 py-2">
           <TabsList className="grid w-full grid-cols-5">

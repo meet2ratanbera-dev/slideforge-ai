@@ -3,23 +3,39 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOut, Menu, X } from "lucide-react";
+import { ArrowRight, LogOut, Menu, X } from "lucide-react";
 import { toast } from "sonner";
 import { createClient } from "@/lib/supabase/client";
 import { BrandLogo } from "@/components/brand-logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
-export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean }) {
+const NAV_LINKS = [
+  { href: "/#product", label: "Product" },
+  { href: "/#features", label: "Features" },
+  { href: "/templates", label: "Templates" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#pricing", label: "Pricing" },
+];
+
+export function Navbar({
+  isAuthenticated = false,
+  transparentAtTop = false,
+}: {
+  isAuthenticated?: boolean;
+  transparentAtTop?: boolean;
+}) {
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [scrolled, setScrolled] = React.useState(false);
 
-  const links = [
-    { href: "/#features", label: "Features" },
-    { href: "/templates", label: "Templates" },
-    { href: "/#how-it-works", label: "How It Works" },
-    { href: "/#pricing", label: "Pricing" },
-  ];
+  React.useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleSignOut = async () => {
     const supabase = createClient();
@@ -31,17 +47,29 @@ export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean 
     router.refresh();
   };
 
+  const isTopFloating = transparentAtTop && !scrolled && !mobileOpen;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6 lg:px-8">
+      <div
+        className={cn(
+          "mx-auto flex h-15 max-w-7xl items-center justify-between rounded-2xl px-4 transition-all duration-300 sm:px-5",
+          isTopFloating
+            ? "glass-surface-subtle"
+            : "glass-surface-elevated"
+        )}
+      >
         <BrandLogo />
 
-        <nav className="hidden items-center gap-7 md:flex">
-          {links.map((l) => (
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-7 md:flex"
+        >
+          {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-foreground"
+              className="rounded-lg px-2 py-1 text-sm font-medium text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
             >
               {l.label}
             </Link>
@@ -53,7 +81,10 @@ export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean 
           {isAuthenticated ? (
             <>
               <Button asChild size="sm">
-                <Link href="/dashboard">Open Workspace</Link>
+                <Link href="/dashboard">
+                  <span>Open Workspace</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </Button>
               <Button variant="ghost" size="sm" onClick={handleSignOut}>
                 <LogOut className="h-3.5 w-3.5" />
@@ -66,7 +97,10 @@ export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean 
                 <Link href="/auth/login">Sign In</Link>
               </Button>
               <Button size="sm" asChild>
-                <Link href="/auth/signup">Sign Up</Link>
+                <Link href="/auth/signup">
+                  <span>Get Started</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </Button>
             </>
           )}
@@ -78,7 +112,8 @@ export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean 
             variant="ghost"
             size="icon"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -86,14 +121,14 @@ export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean 
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-border bg-surface px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            {links.map((l) => (
+        <div className="glass-surface-elevated mx-auto mt-2 max-w-7xl rounded-2xl p-4 md:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+            {NAV_LINKS.map((l) => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-muted hover:text-foreground"
+                className="rounded-xl px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-black/5 hover:text-foreground dark:hover:bg-white/10"
               >
                 {l.label}
               </Link>
@@ -102,7 +137,9 @@ export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean 
               {isAuthenticated ? (
                 <>
                   <Button asChild className="flex-1" size="sm">
-                    <Link href="/dashboard">Open Workspace</Link>
+                    <Link href="/dashboard" onClick={() => setMobileOpen(false)}>
+                      Open Workspace
+                    </Link>
                   </Button>
                   <Button variant="outline" size="sm" onClick={handleSignOut}>
                     <LogOut className="h-3.5 w-3.5" />
@@ -112,15 +149,19 @@ export function Navbar({ isAuthenticated = false }: { isAuthenticated?: boolean 
               ) : (
                 <>
                   <Button variant="outline" size="sm" asChild className="flex-1">
-                    <Link href="/auth/login">Sign In</Link>
+                    <Link href="/auth/login" onClick={() => setMobileOpen(false)}>
+                      Sign In
+                    </Link>
                   </Button>
                   <Button size="sm" asChild className="flex-1">
-                    <Link href="/auth/signup">Sign Up</Link>
+                    <Link href="/auth/signup" onClick={() => setMobileOpen(false)}>
+                      Get Started
+                    </Link>
                   </Button>
                 </>
               )}
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </header>

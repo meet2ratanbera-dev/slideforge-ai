@@ -242,7 +242,7 @@ export function generateExcalidrawSource(params: {
     {
       type: "excalidraw",
       version: 2,
-      source: "slideforge-ai",
+      source: "slyvora",
       elements,
     },
     null,

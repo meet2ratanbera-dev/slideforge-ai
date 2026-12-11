@@ -1,12 +1,12 @@
 <div align="center">
 
-# SlideForge AI
+# Slyvora
 
-### *Research Deeply. Design Brilliantly. Present Confidently.*
+### *Ideas, intelligently presented.*
 
-An AI-powered research, presentation generation, visual diagramming, studio editing, and native export SaaS platform built with Next.js 15, Gemini, Tavily, and Supabase.
+An AI-powered research, presentation generation, visual diagramming, 3-pane studio editing, and native export SaaS platform built with Next.js 15, Gemini, Tavily, and Supabase.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-slideforge--ai--kohl.vercel.app-496BFF?style=for-the-badge&logo=vercel&logoColor=white)](https://slideforge-ai-kohl.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-slideforge--ai--kohl.vercel.app-536DFE?style=for-the-badge&logo=vercel&logoColor=white)](https://slideforge-ai-kohl.vercel.app)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Supabase](https://img.shields.io/badge/Supabase-Postgres_%2B_Auth-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
@@ -19,20 +19,20 @@ An AI-powered research, presentation generation, visual diagramming, studio edit
 
 ## Live Deployment
 
-> **Try SlideForge AI now:** **[https://slideforge-ai-kohl.vercel.app](https://slideforge-ai-kohl.vercel.app)**
+> **Try Slyvora now:** **[https://slideforge-ai-kohl.vercel.app](https://slideforge-ai-kohl.vercel.app)**
 
 ---
 
 ## Overview
 
-**SlideForge AI** transforms any topic, reference URL, or uploaded document (`.pdf`, `.docx`, `.txt`, `.md`) into an evidence-backed, multi-layout presentation.
+**Slyvora** transforms any topic, reference URL, or uploaded document (`.pdf`, `.docx`, `.txt`, `.md`) into an evidence-backed, multi-layout presentation.
 
-Unlike generic text-to-slide generators, SlideForge AI runs a **9-stage research-to-QA pipeline**:
+Unlike generic text-to-slide generators, Slyvora runs a **9-stage research-to-QA pipeline**:
 1. Executes **live web research** via Tavily (`@tavily/core`) and ranks source authority (`.gov`, `.edu`, peer-reviewed journals, official reports).
 2. Synthesizes claims with **strict anti-hallucination verification** so statistics are cited rather than fabricated.
 3. Lets you refine an **editable storyline outline** streamed in real time over Server-Sent Events (SSE).
-4. Plans visual intelligence with **4 diagram engines** (Mermaid, D2, Excalidraw/RoughJS, Custom SVG), **8 chart types**, and curated **23 slide layouts**.
-5. Exports **native editable PowerPoint (`.pptx`)**, **vector PDF (`.pdf`)** with clickable citations, **PNG slide bundles (`.zip`)**, and **Markdown outlines (`.md`)** from a single unified design system.
+4. Plans visual intelligence with **4 diagram engines** (Mermaid, D2, Excalidraw/RoughJS, Custom SVG), **8 chart types**, and **23 slide layouts** across **10 curated design systems**.
+5. Exports **native editable PowerPoint (`.pptx`)**, **vector PDF (`.pdf`)** with clickable citations, **PNG slide bundles (`.zip`)**, and **Markdown outlines (`.md`)** from a unified design system.
 
 ---
 
@@ -43,14 +43,14 @@ Unlike generic text-to-slide generators, SlideForge AI runs a **9-stage research
 - Source authority tiering (`government`, `academic`, `journal`, `official_report`, `reputable_news`, `web`), credibility scoring, and publication date extraction.
 - Multi-provider AI routing across **Google Gemini** (`@google/genai`), **Groq**, **OpenRouter**, and **Ollama**, with task-specialized routing (`research_planning`, `content_generation`, `content_verification`, `diagram_planning`, `visual_planning`, `quality_review`, `fast_rewriting`) and automatic fallback.
 
-### 2. 7-Step Guided Creation Wizard (`/create`)
-- Input from a prompt/topic, reference URL, or uploaded `.pdf` / `.docx` / `.txt` / `.md` document (up to 8 MB).
-- Configure **8 presentation types** (`Academic`, `Research`, `Business`, `Educational`, `Corporate`, `Project Presentation`, `Marketing`, `General`), slide counts, audience level, content density, citation style (`APA`, `MLA`, `IEEE`, `Chicago`, `Inline`), and research depth (`quick`, `standard`, `deep`).
-- Real-time SSE progress stream (`ResearchProgressPanel`) and an interactive outline editor before deck generation.
+### 2. Editorial Landing Experience & Guided Creation Wizard (`/create`)
+- **Theme-Aware Glassmorphism UI**: Full light and dark mode support (`next-themes`) across all landing, wizard, dashboard, and studio surfaces (`GlassSurface`, `AmbientBackdrop`, `StickyWorkflowShowcase`, `HorizontalTemplateGallery`, `BeforeAfterDemo`).
+- **Scroll Choreography**: GSAP `ScrollTrigger` + Framer Motion scroll progress, sticky 5-stage workflow walkthrough, parallax visual frames, and reduced-motion support.
+- **7-Step Guided Creation Wizard**: Input from a prompt/topic, reference URL, or uploaded `.pdf` / `.docx` / `.txt` / `.md` document (up to 8 MB); configure **8 presentation types**, audience level, content density, citation style (`APA`, `MLA`, `IEEE`, `Chicago`, `Inline`), and research depth (`quick`, `standard`, `deep`) with real-time SSE progress (`ResearchProgressPanel`).
 
 ### 3. Visual Intelligence, 23 Layouts & 10 Curated Templates
 - **23 Slide Layouts**: Full-Bleed Title, Minimal Title, Section Divider, Introduction, Text & Image, Image-Led Explanation, Two-Column Explanation, Comparison, Three-Column Cards, Full-Width Infographic, Process Flow, Timeline, Architecture Diagram, Technical Diagram, Data Visualization, Bar Chart, Line Chart, Pie/Share Chart, Statistical Highlight, Case Study, Quote Slide, Conclusion, and References.
-- **4 Diagram Engines**: Common `DiagramSpec` supporting **Mermaid.js**, **D2** (`@terrastruct/d2`), **Excalidraw** (`roughjs` hand-drawn style), and **Custom SVG** across 13 diagram categories (flowchart, architecture, mind map, timeline, hierarchy, decision tree, etc.).
+- **4 Diagram Engines**: Common `DiagramSpec` supporting **Mermaid.js**, **D2** (`@terrastruct/d2`), **Excalidraw** (`roughjs` hand-drawn style), and **Custom SVG** across 13 diagram categories.
 - **8 Chart Types**: `bar`, `horizontal_bar`, `line`, `pie`, `doughnut`, `area`, `scatter`, and `radar` rendered with Recharts.
 - **10 Design Systems**: *Swiss Editorial*, *Midnight Technology*, *Academic Research*, *Modern Corporate*, *Minimalist White*, *Premium Dark*, *Creative Infographic*, *Scientific Presentation*, *Modern Gradient*, and *Consulting Style*.
 - **7-Dimension Layout Scoring & QA**: Evaluates color contrast (WCAG AA), readability, content density, visual balance, diagram visibility, alignment, and whitespace with automated QA repair.
@@ -65,8 +65,16 @@ Unlike generic text-to-slide generators, SlideForge AI runs a **9-stage research
 - **Vector PDF (`.pdf`)** via `pdf-lib` — exact 16:9 widescreen dimensions, vector graphics, charts, and clickable source citation hyperlinks.
 - **PNG Bundle (`.zip`)** via `jszip` & **Markdown (`.md`)** outline export.
 
-### 6. Supabase Backend & Admin AI Console (`/dashboard/admin/ai`)
-- Email/Password + Google OAuth authentication via `@supabase/ssr`.
+### 6. Transparent INR Pricing & Modular Billing (`src/config/pricing.ts`)
+- Centralized Indian Rupee (`INR`) plan tiers with Monthly / Annual toggle:
+  - **Free** (`₹0/month` · 3 decks/month)
+  - **Student** (`₹99/month` or `₹999/year` · 15 decks/month)
+  - **Pro** (`₹299/month` or `₹2,999/year` · 50 decks/month)
+  - **Premium** (`₹599/month` or `₹5,999/year` · 120 decks/month)
+- Modular checkout preview contract ready for Razorpay / Stripe INR without charging cards in preview mode.
+
+### 7. Supabase Backend & Admin AI Console (`/dashboard/admin/ai`)
+- Email/Password + Google OAuth authentication via `@supabase/ssr` with runtime public config fallback (`/api/auth/config`).
 - PostgreSQL database with strict owner-scoped Row Level Security (RLS) and private Supabase Storage buckets (`slideforge-exports`, `slideforge-assets`).
 - Admin console for configuring AI providers, model registries, dynamic availability checks, governance rules, and usage logs.
 
@@ -76,7 +84,7 @@ Unlike generic text-to-slide generators, SlideForge AI runs a **9-stage research
 
 | Layer | Technologies |
 |---|---|
-| **Framework & UI** | Next.js 15 (App Router, Turbopack), React 19, TypeScript 5, Tailwind CSS v4, Radix UI, Lucide Icons, Framer Motion, Sonner |
+| **Framework & UI** | Next.js 15 (App Router, Turbopack), React 19, TypeScript 5, Tailwind CSS v4, Radix UI, Lucide Icons, `next-themes`, Framer Motion, GSAP (`ScrollTrigger`), Sonner |
 | **AI & Web Research** | `@google/genai` (Gemini), Groq, OpenRouter, Ollama, `@tavily/core` (Tavily Search & Extract) |
 | **Diagrams & Charts** | `mermaid`, `@terrastruct/d2`, `roughjs`, Custom SVG, `recharts` |
 | **Document Parsing** | `unpdf` (PDF), `mammoth` (DOCX) |
@@ -100,15 +108,26 @@ Unlike generic text-to-slide generators, SlideForge AI runs a **9-stage research
 │       ├── 0002_grant_table_privileges.sql
 │       └── 0003_ai_architecture_and_upgrades.sql  # AI provider/model registry, usage logs, visual assets
 └── src/
+    ├── config/
+    │   ├── brand.ts                  # Centralized Slyvora brand identity, tokens & bucket names
+    │   └── pricing.ts                # Centralized INR pricing tiers & modular billing contract
     ├── app/
-    │   ├── page.tsx                  # Landing page & interactive deck preview
+    │   ├── page.tsx                  # Landing page & interactive 5-stage hero preview
     │   ├── templates/                # Public template gallery
     │   ├── auth/                     # Login, signup, forgot/reset password, OAuth callback
     │   ├── create/                   # 7-step guided creation wizard & SSE progress
     │   ├── editor/[id]/              # 3-pane presentation studio & presenter overlay
     │   ├── dashboard/                # Presentations, research, templates, settings, admin/ai
-    │   └── api/                      # REST & SSE API routes (research, presentations, export, admin)
-    ├── components/                   # Landing, wizard, dashboard, editor, slides & UI components
+    │   └── api/                      # REST, SSE, auth config, export & admin API routes
+    ├── components/
+    │   ├── landing/                  # Navbar, HeroInput, HeroPreview, StickyWorkflowShowcase, TemplateGallery, BeforeAfterDemo, Footer
+    │   ├── motion/                   # ScrollProgressBar, RevealBlock, ParallaxLayer, AnimatedCounter
+    │   ├── pricing/                  # PricingSection (INR billing toggle & preview dialog)
+    │   ├── wizard/                   # ResearchProgressPanel
+    │   ├── dashboard/                # WorkspaceShell & PresentationCard
+    │   ├── editor/                   # RightInspector, SortableThumbnail, PresenterOverlay
+    │   ├── slides/                   # SlideCanvas, SlideChart, DiagramRenderer, SampleDecks
+    │   └── ui/                       # GlassSurface, AmbientBackdrop, Button, Dialog, Accordion, etc.
     ├── lib/
     │   ├── ai/                       # Multi-provider router, registry, schemas, slide generator, QA
     │   ├── research/                 # Tavily engine, credibility scorer, citation formatter
@@ -117,7 +136,8 @@ Unlike generic text-to-slide generators, SlideForge AI runs a **9-stage research
     │   ├── export/                   # Native PPTX, Vector PDF, and PNG ZIP exporters
     │   ├── supabase/                 # Browser, server, middleware, admin clients & auth guards
     │   ├── security/                 # Error handling & rate limiter
-    │   └── validation/               # Zod schemas
+    │   ├── validation/               # Zod schemas
+    │   └── __tests__/                # Vitest unit, pricing/brand, and export tests
     └── types/                        # Core TypeScript definitions (Presentation, Slide, DiagramSpec)
 ```
 
@@ -148,8 +168,8 @@ cp .env.example .env.local
 | Variable | Required | Description |
 |---|---|---|
 | `NEXT_PUBLIC_APP_URL` | Yes | Base app URL (e.g., `http://localhost:3000` or `https://slideforge-ai-kohl.vercel.app`) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase Project URL |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase Publishable / Anon Key (`NEXT_PUBLIC_SUPABASE_ANON_KEY` is also supported) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Yes | Supabase Project URL (`SUPABASE_URL` server fallback also supported) |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Yes | Supabase Publishable / Anon Key (`NEXT_PUBLIC_SUPABASE_ANON_KEY` also supported) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-only Supabase Service Role Key |
 | `GEMINI_API_KEY` | Yes | Server-only Google Gemini API Key |
 | `TAVILY_API_KEY` | Yes | Server-only Tavily Search API Key |
@@ -192,7 +212,7 @@ Visit [http://localhost:3000](http://localhost:3000).
 ```bash
 npm run typecheck   # TypeScript strict check (tsc --noEmit)
 npm run lint        # ESLint check
-npm test            # Vitest unit & export tests (PPTX, PDF, credibility, validation)
+npm test            # Vitest unit, brand/pricing & export tests
 npm run build       # Production Next.js build
 ```
 
@@ -200,7 +220,7 @@ npm run build       # Production Next.js build
 
 ## Deploying to Vercel
 
-SlideForge AI is deployed at **[https://slideforge-ai-kohl.vercel.app](https://slideforge-ai-kohl.vercel.app)**.
+Slyvora is deployed at **[https://slideforge-ai-kohl.vercel.app](https://slideforge-ai-kohl.vercel.app)**.
 
 To deploy your own instance on Vercel:
 1. Import the repository in Vercel.

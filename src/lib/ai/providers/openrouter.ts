@@ -53,7 +53,7 @@ export class OpenRouterAIProvider implements AIProvider {
           "Content-Type": "application/json",
           Authorization: `Bearer ${apiKey}`,
           "HTTP-Referer": process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
-          "X-Title": "SlideForge AI",
+          "X-Title": "Slyvora",
         },
         body: JSON.stringify({
           model: params.model,

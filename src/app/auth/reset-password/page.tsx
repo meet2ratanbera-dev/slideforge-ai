@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { resolveBrowserSupabase } from "@/lib/supabase/client";
+import { BRAND } from "@/config/brand";
+import { AmbientBackdrop } from "@/components/ui/glass";
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -45,14 +47,18 @@ export default function ResetPasswordPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
-      <div className="mb-6">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+      <AmbientBackdrop />
+      <div className="mb-6 text-center">
         <BrandLogo />
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+          {BRAND.tagline}
+        </p>
       </div>
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md font-ui">
         <CardHeader>
-          <CardTitle className="text-xl">Choose a new password</CardTitle>
-          <CardDescription>Enter a strong password for your SlideForge AI account.</CardDescription>
+          <CardTitle className="font-display text-xl">Choose a new password</CardTitle>
+          <CardDescription>Enter a strong password for your {BRAND.name} account.</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleUpdate} className="space-y-4">

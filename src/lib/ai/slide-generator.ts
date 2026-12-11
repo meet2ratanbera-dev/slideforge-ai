@@ -107,7 +107,7 @@ Verified Claims: ${JSON.stringify(s.verifiedClaims)}`
     const batchRes = await aiRouter.generateJSON<{ slides: SlideContent[] }>(
       "content_generation",
       {
-        systemInstruction: `You are SlideForge AI's Senior Presentation Author & Domain Analyst.
+        systemInstruction: `You are Slyvora's Senior Presentation Author & Domain Analyst.
 Develop rich, technically accurate, scannable slide JSON objects in ${config.customization.language}.
 STRICT RULES:
 1. Return EXACTLY ${batch.length} slides matching the exact slideNumbers and titles in this batch.
@@ -604,7 +604,7 @@ export async function aiEditSingleSlide(params: {
   const res = await aiRouter.generateJSON<SlideContent>(
     isFastTask ? "fast_rewriting" : "content_generation",
     {
-      systemInstruction: `You are SlideForge AI's slide editor assistant.
+      systemInstruction: `You are Slyvora's slide editor assistant.
 Modify the provided slide in ${params.language}.
 Instruction: ${actionInstructions[params.action] || actionInstructions.rewrite}
 STRICT RULES:

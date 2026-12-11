@@ -58,14 +58,14 @@ export default async function ResearchHistoryPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">Research History</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight text-foreground">Research Library</h1>
         <p className="mt-1 text-sm text-muted">
           Verified sources, authority scores, publication dates, and extracted evidence across your presentations.
         </p>
       </div>
 
       {rows.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-border bg-surface p-12 text-center">
+        <div className="glass-surface-subtle rounded-[20px] border-dashed p-12 text-center">
           <Globe2 className="mx-auto h-8 w-8 text-secondary" />
           <h2 className="mt-3 text-base font-semibold text-foreground">No research logs yet</h2>
           <p className="mt-1 text-sm text-muted">
@@ -77,7 +77,7 @@ export default async function ResearchHistoryPage() {
           {rows.map((src) => (
             <div
               key={src.id}
-              className="rounded-xl border border-border bg-surface p-4 shadow-soft"
+              className="glass-surface rounded-[18px] p-4"
             >
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">

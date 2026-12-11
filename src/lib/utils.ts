@@ -44,5 +44,5 @@ export function sanitizeFilename(name: string): string {
     .replace(/[^a-zA-Z0-9\s-_]/g, "")
     .trim()
     .replace(/\s+/g, "-")
-    .slice(0, 80) || "slideforge-presentation";
+    .slice(0, 80) || "slyvora-presentation";
 }

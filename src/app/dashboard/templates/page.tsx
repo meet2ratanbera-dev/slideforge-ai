@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Bookmark, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { BRAND } from "@/config/brand";
 import { SLIDE_TEMPLATES } from "@/lib/slides/templates";
 import { SlideCanvas } from "@/components/slides/slide-canvas";
 import { Badge } from "@/components/ui/badge";
@@ -83,11 +84,11 @@ export default function DashboardTemplatesPage() {
       <section>
         <h2 className="mb-3 text-base font-semibold text-foreground">Your Saved Presets</h2>
         {loading ? (
-          <div className="flex h-24 items-center justify-center rounded-xl border border-border bg-surface">
+          <div className="glass-surface-subtle flex h-24 items-center justify-center rounded-[18px]">
             <Loader2 className="h-4 w-4 animate-spin text-primary" />
           </div>
         ) : saved.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-border bg-surface p-6 text-sm text-muted">
+          <div className="glass-surface-subtle rounded-[18px] border-dashed p-6 text-sm text-muted">
             No saved presets yet. Bookmark any template below to pin it to your workspace.
           </div>
         ) : (
@@ -95,7 +96,7 @@ export default function DashboardTemplatesPage() {
             {saved.map((st) => (
               <div
                 key={st.id}
-                className="flex items-center justify-between rounded-xl border border-border bg-surface p-4 shadow-soft"
+                className="glass-surface flex items-center justify-between rounded-[18px] p-4"
               >
                 <div>
                   <p className="text-sm font-semibold text-foreground">{st.name}</p>
@@ -122,12 +123,14 @@ export default function DashboardTemplatesPage() {
 
       {/* All 10 Built-in Templates */}
       <section>
-        <h2 className="mb-4 text-base font-semibold text-foreground">All SlideForge Styles (10)</h2>
+        <h2 className="mb-4 font-display text-base font-semibold text-foreground">
+          All {BRAND.name} Styles (10)
+        </h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SLIDE_TEMPLATES.map((tpl) => (
             <div
               key={tpl.id}
-              className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-soft"
+              className="glass-surface flex flex-col overflow-hidden rounded-[20px]"
             >
               <div className="border-b border-border">
                 <SlideCanvas

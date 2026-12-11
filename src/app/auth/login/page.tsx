@@ -10,6 +10,8 @@ import {
   resolveBrowserSupabase,
   type PublicSupabaseConfig,
 } from "@/lib/supabase/client";
+import { BRAND } from "@/config/brand";
+import { AmbientBackdrop } from "@/components/ui/glass";
 import { BrandLogo } from "@/components/brand-logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -150,18 +152,22 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background px-4 py-12">
+      <AmbientBackdrop />
       <React.Suspense fallback={null}>
         <LoginSearchState onParams={handleParams} />
       </React.Suspense>
 
-      <div className="mb-6">
+      <div className="mb-6 text-center">
         <BrandLogo />
+        <p className="mt-2 font-mono text-[11px] uppercase tracking-wider text-muted">
+          {BRAND.tagline}
+        </p>
       </div>
 
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md font-ui">
         <CardHeader>
-          <CardTitle className="text-xl">Sign in to SlideForge AI</CardTitle>
+          <CardTitle className="font-display text-xl">Sign in to {BRAND.name}</CardTitle>
           <CardDescription>
             Access your research-backed presentations and workspace.
           </CardDescription>

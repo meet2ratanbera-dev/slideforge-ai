@@ -254,7 +254,7 @@ export async function runQualityAssuranceAndRepair(params: {
     }>(
       "quality_review",
       {
-        systemInstruction: `You are SlideForge AI's Principal Presentation Quality Auditor.
+        systemInstruction: `You are Slyvora's Principal Presentation Quality Auditor.
 Evaluate the complete deck objectively. Do NOT inflate scores — score honestly (typically 65-94 based on actual clarity, depth, accuracy, non-repetition, and narrative flow).
 Check:
 - Are explanations accurate, technically sound, and free of repetition?

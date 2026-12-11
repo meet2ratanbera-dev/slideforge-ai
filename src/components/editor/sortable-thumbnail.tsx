@@ -44,10 +44,10 @@ export function SortableThumbnail({
       ref={setNodeRef}
       style={style}
       className={cn(
-        "group relative rounded-xl border bg-surface p-2 transition-all",
+        "group relative rounded-2xl border p-2 transition-all",
         isSelected
-          ? "border-primary ring-2 ring-primary/25"
-          : "border-border hover:border-primary/40",
+          ? "glass-surface-elevated glass-selected"
+          : "glass-surface-subtle hover:border-primary/40",
         isDragging && "opacity-60 z-20 shadow-lg"
       )}
     >

@@ -57,7 +57,7 @@ export function ResearchProgressPanel({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-border bg-surface shadow-soft",
+        "glass-surface-elevated rounded-[22px]",
         fullScreen ? "mx-auto w-full max-w-4xl p-6 sm:p-8" : "p-6"
       )}
     >
@@ -89,7 +89,7 @@ export function ResearchProgressPanel({
 
       {/* Live Backend Counters (no fake percentages) */}
       <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-border bg-surface-muted/50 p-3.5">
+        <div className="glass-surface-subtle rounded-xl p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
             <Globe2 className="h-3.5 w-3.5 text-secondary" />
             <span>Research Sources</span>
@@ -97,7 +97,7 @@ export function ResearchProgressPanel({
           <p className="mt-1.5 font-mono text-xl font-bold text-foreground">{sourcesFound}</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface-muted/50 p-3.5">
+        <div className="glass-surface-subtle rounded-xl p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
             <Layers className="h-3.5 w-3.5 text-primary" />
             <span>Slides Completed</span>
@@ -108,7 +108,7 @@ export function ResearchProgressPanel({
           </p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface-muted/50 p-3.5">
+        <div className="glass-surface-subtle rounded-xl p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
             <Network className="h-3.5 w-3.5 text-secondary" />
             <span>Diagrams Rendered</span>
@@ -116,7 +116,7 @@ export function ResearchProgressPanel({
           <p className="mt-1.5 font-mono text-xl font-bold text-foreground">{diagramsGenerated}</p>
         </div>
 
-        <div className="rounded-xl border border-border bg-surface-muted/50 p-3.5">
+        <div className="glass-surface-subtle rounded-xl p-3.5">
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted">
             <FileCheck2 className="h-3.5 w-3.5 text-primary" />
             <span>Quality Score</span>
@@ -147,12 +147,12 @@ export function ResearchProgressPanel({
               className={cn(
                 "flex items-start gap-3 rounded-xl border px-4 py-3 transition-colors",
                 status === "active"
-                  ? "border-primary/50 bg-primary/5"
+                  ? "glass-surface glass-selected"
                   : status === "completed"
                   ? "border-secondary/35 bg-secondary/5"
                   : status === "error"
                   ? "border-destructive/40 bg-destructive/5"
-                  : "border-border bg-surface-muted/35 opacity-60"
+                  : "glass-surface-subtle opacity-65"
               )}
             >
               <span className="mt-0.5 font-mono text-xs font-semibold text-muted">
